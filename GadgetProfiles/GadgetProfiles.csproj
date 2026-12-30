@@ -88,9 +88,22 @@
 		<PackageReference Include="Nullable" Version="1.3.1" PrivateAssets="all"/>
 	</ItemGroup>
 
+	<!-- Interoptopus -->
+	<ItemGroup>
+		<Compile Include="..\bindings\Interop.cs" Link="Interop.cs" />
+		<None Include="..\target\x86_64-pc-windows-gnu\release\gadget_profiles_rust.dll">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<Target Name="BuildRust" BeforeTargets="BeforeBuild">
+		<Exec Command="cargo build --release" />
+	</Target>
+
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 		<!-- Copy to build folder -->
 		<Copy SourceFiles="$(TargetPath)" DestinationFolder="../build/"/>
+		<Copy SourceFiles="$(TargetDir)\gadget_profiles_rust.dll" DestinationFolder="../build/"/>
 
 		<!-- Package after Release build -->
 		<Exec Condition="'$(ConfigurationName)' == 'Release' And '$(OS)' == 'Windows_NT'" Command="powershell -executionpolicy bypass -Command &quot;(../package.ps1)&quot;"/>

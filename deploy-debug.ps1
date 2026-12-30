@@ -16,6 +16,7 @@ dotnet build -c Debug "GadgetProfiles/GadgetProfiles.csproj"
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 
 Copy-Item -Force -Path "build/$modId.dll" -Destination $ModInstallDir
+Copy-Item -Force -Path "build/gadget_profiles_rust.dll" -Destination $ModInstallDir
 Copy-Item -Force -Path "info.json" -Destination $ModInstallDir
 
 Write-Host "Deployed $modId (Debug) to $ModInstallDir"

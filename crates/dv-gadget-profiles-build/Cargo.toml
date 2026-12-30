@@ -1,0 +1,16 @@
+[package]
+name = "dv-gadget-profiles-build"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "gadget_profiles_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+dv-gadget-profiles-lib = { path = "../dv-gadget-profiles-lib" }
+
+[build-dependencies]
+dv-gadget-profiles-lib = { path = "../dv-gadget-profiles-lib" }
+interoptopus = { workspace = true }
+interoptopus_backend_csharp = { workspace = true }

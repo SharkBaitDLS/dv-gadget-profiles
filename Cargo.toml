@@ -1,0 +1,10 @@
+[workspace]
+resolver = "3"
+members = [
+   "crates/dv-gadget-profiles-build",
+   "crates/dv-gadget-profiles-lib",
+]
+
+[workspace.dependencies]
+interoptopus = "0.14"
+interoptopus_backend_csharp = "0.14"

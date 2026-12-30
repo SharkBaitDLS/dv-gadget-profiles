@@ -1,3 +1,4 @@
+using System.Text;
 using UnityModManagerNet;
 
 namespace GadgetProfiles;
@@ -21,8 +22,12 @@ public static class Main
         modEntry.OnGUI = SettingsGUI.OnGUI;
         modEntry.OnSaveGUI = entry =>
         {
+            var hello = Encoding.UTF8.GetBytes("Hello, [who am i]");
+            Logger.Log($"Interop returned {RustLib.Interop.hello_world(hello)}");
+            Logger.Log(Encoding.UTF8.GetString(hello));
             Settings.Save(entry);
         };
+
         return true;
     }
 }
